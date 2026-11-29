@@ -163,10 +163,12 @@ for pid, g in df.groupby("ProcessInstanceId", sort=False):
     # 6. Аномально долгое задание проверки (исключаем выходные по рабочему календарю).
     long_checks = ptasks[(ptasks.Activity_x == "Проверка заявки") & (ptasks.work_min > 480)]
     for t in long_checks.itertuples():
+        cal_days = (t.closed_at - t.created_at).total_seconds() / 86400
         add(
             pid, "Аномально долгая проверка заявки",
             f"Задание «Проверка заявки» (TaskId={t.TaskId}) создано {t.created_at:%Y-%m-%d %H:%M} и закрыто "
-            f"{t.closed_at:%Y-%m-%d %H:%M}: {t.work_min:.0f} рабочих минут (~{t.work_min/60:.1f} рабочих дней) "
+            f"{t.closed_at:%Y-%m-%d %H:%M}: {t.work_min:.0f} рабочих минут (~{t.work_min/480:.1f} рабочего дня, "
+            f"{cal_days:.0f} календарных дней с учётом выходных) "
             f"при медиане {baseline['check_median_work_min']:.0f} мин, p95 {baseline['check_p95_work_min']:.0f} мин "
             f"и максимуме обычных заданий {baseline['check_max_regular_work_min']:.0f} мин. "
             f"Выходные исключены из расчёта, поэтому задержка не объясняется календарём.",
