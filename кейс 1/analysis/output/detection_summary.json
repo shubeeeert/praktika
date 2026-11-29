@@ -1,0 +1,35 @@
+{
+  "baseline": {
+    "processes": 1000,
+    "events": 12162,
+    "completed_processes": 990,
+    "completed_fulfilled": 939,
+    "completed_rejected": 51,
+    "open_processes": 10,
+    "check_median_work_min": 21.6,
+    "check_p95_work_min": 53.0,
+    "check_max_regular_work_min": 84.0,
+    "manager_completions": 1149,
+    "manager_by_manager_role": 1141,
+    "rework_distribution": {
+      "0": 873,
+      "1": 119,
+      "5": 1,
+      "6": 3,
+      "7": 1,
+      "8": 3
+    },
+    "fulfilled_with_manager": 923
+  },
+  "rows": 56,
+  "unique_processes": 48,
+  "by_type": {
+    "Пропущено согласование руководителем": 16,
+    "Нарушение порядка: бюджет после исполнения": 8,
+    "Аномально долгая проверка заявки": 8,
+    "Повторная проверка без доработки": 8,
+    "Неверная роль исполнителя согласования": 8,
+    "Чрезмерное число возвратов": 8
+  },
+  "overlap_missing_manager_and_long_check": 8
+}

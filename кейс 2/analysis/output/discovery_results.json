@@ -1,0 +1,336 @@
+{
+  "n_events": 6508,
+  "n_cases": 1000,
+  "n_activities": 10,
+  "n_variants": 8,
+  "date_min": "2026-01-12 13:33:14+03:00",
+  "date_max": "2026-07-08 16:46:02+03:00",
+  "template_versions": {
+    "1": 6508
+  },
+  "first_activity": {
+    "Регистрация заявки": 1000
+  },
+  "last_activity": {
+    "Заявка выполнена": 911,
+    "Заявка отменена": 26,
+    "Заявка отклонена": 63
+  },
+  "event_types": {
+    "task_completed": 4508,
+    "process_started": 1000,
+    "process_completed": 1000
+  },
+  "activity_stats": {
+    "Дополнительное согласование": {
+      "executions": 209,
+      "roles": {
+        "director": 209
+      },
+      "results": {
+        "accept": 209
+      },
+      "mean_position": 4.301,
+      "unique_task_ids": 209,
+      "cases_with_activity": 209,
+      "cases_with_repeat": 0,
+      "max_in_case": 1,
+      "total_executions": 209
+    },
+    "Доработка заявки": {
+      "executions": 174,
+      "roles": {
+        "requester": 174
+      },
+      "results": {
+        "accept": 174
+      },
+      "mean_position": 3.31,
+      "unique_task_ids": 174,
+      "cases_with_activity": 156,
+      "cases_with_repeat": 18,
+      "max_in_case": 2,
+      "total_executions": 174
+    },
+    "Заявка выполнена": {
+      "executions": 911,
+      "roles": {
+        "system": 911
+      },
+      "results": {
+        "fulfilled": 911
+      },
+      "mean_position": 5.802,
+      "unique_task_ids": 0,
+      "cases_with_activity": 911,
+      "cases_with_repeat": 0,
+      "max_in_case": 1,
+      "total_executions": 911
+    },
+    "Заявка отклонена": {
+      "executions": 63,
+      "roles": {
+        "system": 63
+      },
+      "results": {
+        "rejected": 63
+      },
+      "mean_position": 2.286,
+      "unique_task_ids": 0,
+      "cases_with_activity": 63,
+      "cases_with_repeat": 0,
+      "max_in_case": 1,
+      "total_executions": 63
+    },
+    "Заявка отменена": {
+      "executions": 26,
+      "roles": {
+        "system": 26
+      },
+      "results": {
+        "cancelled": 26
+      },
+      "mean_position": 3.0,
+      "unique_task_ids": 0,
+      "cases_with_activity": 26,
+      "cases_with_repeat": 0,
+      "max_in_case": 1,
+      "total_executions": 26
+    },
+    "Исполнение закупки": {
+      "executions": 911,
+      "roles": {
+        "procurement": 911
+      },
+      "results": {
+        "accept": 911
+      },
+      "mean_position": 4.802,
+      "unique_task_ids": 911,
+      "cases_with_activity": 911,
+      "cases_with_repeat": 0,
+      "max_in_case": 1,
+      "total_executions": 911
+    },
+    "Первичная проверка": {
+      "executions": 1174,
+      "roles": {
+        "specialist": 1174
+      },
+      "results": {
+        "accept": 1129,
+        "reject": 45
+      },
+      "mean_position": 1.491,
+      "unique_task_ids": 1174,
+      "cases_with_activity": 1000,
+      "cases_with_repeat": 156,
+      "max_in_case": 3,
+      "total_executions": 1174
+    },
+    "Проверка бюджета": {
+      "executions": 911,
+      "roles": {
+        "finance": 911
+      },
+      "results": {
+        "accept": 911
+      },
+      "mean_position": 3.573,
+      "unique_task_ids": 911,
+      "cases_with_activity": 911,
+      "cases_with_repeat": 0,
+      "max_in_case": 1,
+      "total_executions": 911
+    },
+    "Регистрация заявки": {
+      "executions": 1000,
+      "roles": {
+        "system": 1000
+      },
+      "results": {
+        "nan": 1000
+      },
+      "mean_position": 0.0,
+      "unique_task_ids": 0,
+      "cases_with_activity": 1000,
+      "cases_with_repeat": 0,
+      "max_in_case": 1,
+      "total_executions": 1000
+    },
+    "Согласование руководителем": {
+      "executions": 1129,
+      "roles": {
+        "manager": 1129
+      },
+      "results": {
+        "return": 174,
+        "accept": 911,
+        "cancel": 26,
+        "reject": 18
+      },
+      "mean_position": 2.51,
+      "unique_task_ids": 1129,
+      "cases_with_activity": 955,
+      "cases_with_repeat": 156,
+      "max_in_case": 3,
+      "total_executions": 1129
+    }
+  },
+  "transitions": [
+    {
+      "source": "Первичная проверка",
+      "target": "Согласование руководителем",
+      "count": 1129
+    },
+    {
+      "source": "Регистрация заявки",
+      "target": "Первичная проверка",
+      "count": 1000
+    },
+    {
+      "source": "Исполнение закупки",
+      "target": "Заявка выполнена",
+      "count": 911
+    },
+    {
+      "source": "Согласование руководителем",
+      "target": "Проверка бюджета",
+      "count": 911
+    },
+    {
+      "source": "Проверка бюджета",
+      "target": "Исполнение закупки",
+      "count": 702
+    },
+    {
+      "source": "Дополнительное согласование",
+      "target": "Исполнение закупки",
+      "count": 209
+    },
+    {
+      "source": "Проверка бюджета",
+      "target": "Дополнительное согласование",
+      "count": 209
+    },
+    {
+      "source": "Доработка заявки",
+      "target": "Первичная проверка",
+      "count": 174
+    },
+    {
+      "source": "Согласование руководителем",
+      "target": "Доработка заявки",
+      "count": 174
+    },
+    {
+      "source": "Первичная проверка",
+      "target": "Заявка отклонена",
+      "count": 45
+    },
+    {
+      "source": "Согласование руководителем",
+      "target": "Заявка отменена",
+      "count": 26
+    },
+    {
+      "source": "Согласование руководителем",
+      "target": "Заявка отклонена",
+      "count": 18
+    }
+  ],
+  "variants": [
+    {
+      "Variant": "V1",
+      "Route": "Регистрация заявки > Первичная проверка > Согласование руководителем > Проверка бюджета > Исполнение закупки > Заявка выполнена",
+      "NumberOfCases": 567,
+      "Share": 0.567
+    },
+    {
+      "Variant": "V2",
+      "Route": "Регистрация заявки > Первичная проверка > Согласование руководителем > Проверка бюджета > Дополнительное согласование > Исполнение закупки > Заявка выполнена",
+      "NumberOfCases": 188,
+      "Share": 0.188
+    },
+    {
+      "Variant": "V3",
+      "Route": "Регистрация заявки > Первичная проверка > Согласование руководителем > Доработка заявки > Первичная проверка > Согласование руководителем > Проверка бюджета > Исполнение закупки > Заявка выполнена",
+      "NumberOfCases": 117,
+      "Share": 0.117
+    },
+    {
+      "Variant": "V4",
+      "Route": "Регистрация заявки > Первичная проверка > Заявка отклонена",
+      "NumberOfCases": 45,
+      "Share": 0.045
+    },
+    {
+      "Variant": "V5",
+      "Route": "Регистрация заявки > Первичная проверка > Согласование руководителем > Заявка отменена",
+      "NumberOfCases": 26,
+      "Share": 0.026
+    },
+    {
+      "Variant": "V6",
+      "Route": "Регистрация заявки > Первичная проверка > Согласование руководителем > Доработка заявки > Первичная проверка > Согласование руководителем > Проверка бюджета > Дополнительное согласование > Исполнение закупки > Заявка выполнена",
+      "NumberOfCases": 21,
+      "Share": 0.021
+    },
+    {
+      "Variant": "V7",
+      "Route": "Регистрация заявки > Первичная проверка > Согласование руководителем > Доработка заявки > Первичная проверка > Согласование руководителем > Доработка заявки > Первичная проверка > Согласование руководителем > Проверка бюджета > Исполнение закупки > Заявка выполнена",
+      "NumberOfCases": 18,
+      "Share": 0.018
+    },
+    {
+      "Variant": "V8",
+      "Route": "Регистрация заявки > Первичная проверка > Согласование руководителем > Заявка отклонена",
+      "NumberOfCases": 18,
+      "Share": 0.018
+    }
+  ],
+  "branch_stats": {
+    "with_Дополнительное_согласование": {
+      "cases": 209,
+      "amount_mean": 271690.62,
+      "amount_median": 262691.14,
+      "amount_min": 150614.59,
+      "amount_max": 398614.52
+    },
+    "with_Доработка_заявки": {
+      "cases": 156,
+      "amount_mean": 101834.32,
+      "amount_median": 88432.86,
+      "amount_min": 5433.11,
+      "amount_max": 384811.25
+    },
+    "end_Заявка_выполнена": {
+      "cases": 911,
+      "amount_mean": 122886.06,
+      "amount_median": 102385.43,
+      "amount_min": 5192.48,
+      "amount_max": 398614.52
+    },
+    "end_Заявка_отклонена": {
+      "cases": 63,
+      "amount_mean": 97623.29,
+      "amount_median": 68129.33,
+      "amount_min": 8272.1,
+      "amount_max": 351838.75
+    },
+    "end_Заявка_отменена": {
+      "cases": 26,
+      "amount_mean": 109707.95,
+      "amount_median": 79712.47,
+      "amount_min": 15443.05,
+      "amount_max": 387374.17
+    }
+  },
+  "duration_days": {
+    "mean": 3.51,
+    "median": 3.161,
+    "p90": 6.155,
+    "max": 11.224
+  },
+  "non_monotonic_timestamps": 0
+}

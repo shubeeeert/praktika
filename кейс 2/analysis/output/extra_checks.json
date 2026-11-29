@@ -1,0 +1,98 @@
+{
+  "director_threshold_check": {
+    "min_amount_with_director": 150614.59,
+    "max_amount_without_director": 387374.17,
+    "rule_amount_gt_150000_equals_director": false,
+    "rule_amount_ge_150000_equals_director": false
+  },
+  "example_cases": [
+    {
+      "label": "director_and_rework",
+      "pid": "055f6c87-61a2-52aa-86ec-940480c96dcd",
+      "amount": 328292.24,
+      "director": true,
+      "rework": true,
+      "manager_results": [
+        "return",
+        "accept"
+      ],
+      "spec_results": [
+        "accept",
+        "accept"
+      ],
+      "seq": "Регистрация заявки > Первичная проверка > Согласование руководителем > Доработка заявки > Первичная проверка > Согласование руководителем > Проверка бюджета > Дополнительное согласование > Исполнение закупки > Заявка выполнена"
+    },
+    {
+      "label": "director_no_rework",
+      "pid": "01ae1813-1d99-5524-8f81-77ad5452c33e",
+      "amount": 216508.25,
+      "director": true,
+      "rework": false,
+      "manager_results": [
+        "accept"
+      ],
+      "spec_results": [
+        "accept"
+      ],
+      "seq": "Регистрация заявки > Первичная проверка > Согласование руководителем > Проверка бюджета > Дополнительное согласование > Исполнение закупки > Заявка выполнена"
+    },
+    {
+      "label": "rejected_by_specialist",
+      "pid": "08a60c66-22dd-5cf8-90dd-71ba3d53f349",
+      "amount": 103222.86,
+      "director": false,
+      "rework": false,
+      "manager_results": [],
+      "spec_results": [
+        "reject"
+      ],
+      "seq": "Регистрация заявки > Первичная проверка > Заявка отклонена"
+    },
+    {
+      "label": "rejected_by_manager",
+      "pid": "02bf4e3d-60b1-5713-9886-43fa49c67001",
+      "amount": 184994.39,
+      "director": false,
+      "rework": false,
+      "manager_results": [
+        "reject"
+      ],
+      "spec_results": [
+        "accept"
+      ],
+      "seq": "Регистрация заявки > Первичная проверка > Согласование руководителем > Заявка отклонена"
+    },
+    {
+      "label": "cancelled",
+      "pid": "00e3854b-efb6-59c7-ac6a-c85643843db1",
+      "amount": 183067.66,
+      "director": false,
+      "rework": false,
+      "manager_results": [
+        "cancel"
+      ],
+      "spec_results": [
+        "accept"
+      ],
+      "seq": "Регистрация заявки > Первичная проверка > Согласование руководителем > Заявка отменена"
+    },
+    {
+      "label": "two_reworks",
+      "pid": "009608ae-1567-584a-b67a-c7ec60ec587d",
+      "amount": 93822.87,
+      "director": false,
+      "rework": true,
+      "manager_results": [
+        "return",
+        "return",
+        "accept"
+      ],
+      "spec_results": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "seq": "Регистрация заявки > Первичная проверка > Согласование руководителем > Доработка заявки > Первичная проверка > Согласование руководителем > Доработка заявки > Первичная проверка > Согласование руководителем > Проверка бюджета > Исполнение закупки > Заявка выполнена"
+    }
+  ]
+}
